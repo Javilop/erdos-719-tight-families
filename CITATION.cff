@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the paper and the exact code revision used for verification."
+title: "Tight families of four-sets and the bound through twenty-nine"
+authors:
+  - family-names: Lopez
+    given-names: Javi
+type: software
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/Javilop/erdos-719-tight-families"
+date-released: 2026-12-19
+preferred-citation:
+  type: unpublished
+  title: "Tight families of four-sets and the bound through twenty-nine"
+  authors:
+    - family-names: Lopez
+      given-names: Javi
+  year: 2026
+  url: "https://github.com/Javilop/erdos-719-tight-families/blob/main/paper.pdf"
+  license: CC-BY-4.0

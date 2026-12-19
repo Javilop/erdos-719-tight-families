@@ -1,0 +1,91 @@
+Two-owner assignments 16
+Three-owner profiles 29791 {'exceptional': 63, 'incompatible': 375, 'ordinary': 126, 'reciprocal': 93, 'star': 3, 'unobstructed': 29053, 'zero': 78}
+Arrow checks {'arrows': 3531, 'assignments': 4047, 'profiles': 2160}
+Coupling, duplicate savings and prescribed labels passed
+Slot graphs 1024 [0, 0, 0, 1, 1, 2, 4, 4, 5, 7, 10]
+Block budgets and maximum costs 288 [7, 17, 25, 30, 35, 34, 33, 32, 31, 30]
+Price rows per order and maxima for 12 through 16 166921 [331, 336, 342, 348, 354]
+Lower and upper bounds on four times the family size [936, 1014, 1022] [892, 1012, 1012]
+Strict support caps for 13 through 18 [423, 430, 438, 446, 454, 462]
+Design rows at order twenty 285
+Degree quadruples for denominator 11 715
+Degree quadruples for denominator 13 1365
+Degree quadruples for denominator 17 3876
+Graph degree profiles by order 5 through 15 [1, 4, 10, 63, 91, 1240, 14195, 58502, 80271, 14280, 0]
+Shadow lower bounds at 12 [60, 64, 66, None, None]
+Shadow lower bounds at 13 [61, 64, 70, 74, 76]
+Shadow lower bounds at 14 [57, 65, 68, 72, 76]
+Shadow lower bounds at 15 [57, 61, 65, 72, 76]
+Shadow lower bounds at 16 [57, 61, 65, 69, 73]
+Order 13 link bounds in hundredths [33795, 30460, 29760, None, None] final comparison in hundredths 386100 > 382800
+Order 14 link bounds in hundredths [33795, 28910, 27755, 28210, 29705] final comparison in hundredths 387800 > 382800
+Order 15 link bounds in hundredths [34145, 30975, 29360, 31215, 33180] final comparison in hundredths 452920 > 452400
+Order 16 link bounds in hundredths [34145, 27130, 28325, 30690, 32275] final comparison in hundredths 454300 > 452400
+Order 17 link bounds in hundredths [36230, 33515, 34780, 36315, 37850] final comparison in hundredths 601600 > 591600
+All checks passed
+Rejected increase a design weight on 14 points
+Rejected increase a design weight on 16 points
+Rejected increase a design weight on 20 points
+Rejected remove a row from the order-twenty design
+Shadow lower bounds at 12 [60, 64, 66, None, None]
+Shadow lower bounds at 13 [61, 64, 70, 74, 76]
+Shadow lower bounds at 14 [57, 65, 68, 72, 76]
+Shadow lower bounds at 15 [57, 61, 65, 72, 76]
+Shadow lower bounds at 16 [57, 61, 65, 69, 73]
+Rejected raise a link claim
+Shadow lower bounds at 12 [60, 64, 66, None, None]
+Shadow lower bounds at 13 [61, 64, 70, 74, 76]
+Shadow lower bounds at 14 [57, 65, 68, 72, 76]
+Shadow lower bounds at 15 [57, 61, 65, 72, 76]
+Shadow lower bounds at 16 [57, 61, 65, 69, 73]
+Rejected lower a summation bound
+Rejected alter a forbidden option
+Rejected alter the coupling
+Rejected allow a triple hit
+Rejected remove the third label
+Rejected alter the triangle table
+Rejected charge an extra unit
+Rejected omit the two-row bound
+Rejected omit the forest bound
+Rejected lower the price cap
+Rejected allow a fourth clean book
+Rejected weaken the design
+Rejected weaken the full link
+Negative controls rejected 18 of 18
+D=11 min=62927 tuples=715
+q=5 tuples=12 with neighbor weight=3
+q=6 tuples=44 with neighbor weight=8
+q=7 tuples=170 with neighbor weight=72
+q=8 tuples=651 with neighbor weight=358
+q=9 tuples=2520 with neighbor weight=1453
+q=10 tuples=9752 with neighbor weight=7991
+q=11 tuples=37704 with neighbor weight=29099
+q=12 tuples=136932 with neighbor weight=112146
+D=13 min=44045 tuples=1365
+q=5 tuples=12 with neighbor weight=3
+q=6 tuples=44 with neighbor weight=8
+q=7 tuples=170 with neighbor weight=72
+q=8 tuples=651 with neighbor weight=358
+q=9 tuples=2520 with neighbor weight=1453
+q=10 tuples=9752 with neighbor weight=7991
+q=11 tuples=37854 with neighbor weight=31697
+q=12 tuples=147070 with neighbor weight=123047
+q=13 tuples=572106 with neighbor weight=463714
+q=14 tuples=2053971 with neighbor weight=1341861
+D=17 min=41333 tuples=3876
+q=5 tuples=12 with neighbor weight=3
+q=6 tuples=44 with neighbor weight=8
+q=7 tuples=170 with neighbor weight=72
+q=8 tuples=651 with neighbor weight=358
+q=9 tuples=2520 with neighbor weight=1453
+q=10 tuples=9752 with neighbor weight=7991
+q=11 tuples=37854 with neighbor weight=31697
+q=12 tuples=147070 with neighbor weight=123047
+q=13 tuples=570943 with neighbor weight=463222
+q=14 tuples=2116432 with neighbor weight=1372427
+q=15 tuples=6647784 with neighbor weight=3603069
+All endpoint degree tables checked.
+D=11 min=62927 tuples=715
+q=5 tuples=12 with neighbor weight=3
+q=6 tuples=44 with neighbor weight=8
+Rejected altered target at D=11, q=7, p=12.

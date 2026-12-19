@@ -1,0 +1,1592 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=31mm,right=31mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Tight families of four-sets and the bound through twenty-nine},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.19}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-tight-families}{\texttt{github.com/Javilop/erdos-719-tight-families}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Tight families of four-sets\\ and the bound through twenty-nine\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\medskip
+\heading{Abstract}
+We classify equality in the Aharoni–Zerbib covering bound in
+rank four through packing number twenty-three. The only examples
+are unions of complete families on five points with no common
+face between families. This gives the covering bound through
+twenty-nine. The central lemma has no restriction on the packing
+number. It treats a packing through one point whose removal,
+together with its neighbours, leaves complete blocks. The
+inequality uses repeated random designs and finite graph bounds.
+
+\sect{1}{The result}
+In a finite family $\F$ of $k$-sets, a \emph{face} is a
+$(k-1)$-set. Members touch if they have a common face.
+Write $\nu$ for the largest number of pairwise non-touching
+members and $\tau$ for the least number of faces covering
+$\F$ by inclusion. A \emph{block} consists of all five
+four-sets on a set of five points. A \emph{block system}
+is a union of blocks with supports intersecting pairwise in
+at most two points. This includes the empty family.
+
+\heading{Theorem}
+For $k=4$ and $\nu\le23$ we have $\tau=3\nu$ exactly for
+block systems. For $k\ge4$ and $\nu\le29$ we have
+\[
+                        \tau\le(k-1)\nu.
+\]
+At $k=4$ this is the factor in~\cite[Conjecture 1.10]{az}.
+At higher rank the factor suffices for the application in
+Section 41. The previous range of the inequality was
+$\nu\le23$~\cite{prev}.
+\newpage
+\sect{2}{A packing through one point}
+Call a four-set a row and its triples labels. We write
+$+$ and $-$ to add or remove a point, and $abc$ for
+$\{a,b,c\}$. Within a block on $W$ the row $W-x$ is
+covered by a label in $W$ exactly when the complementary
+pair contains $x$. Three labels suffice, and any one or
+any two distinct prescribed labels in $W$ can be included
+in such a cover.
+
+\heading{Point-link lemma}
+Let $G$ be a family of rows containing a nonempty packing
+\[
+           U_i=z+q_i,\qquad i\in I.
+\]
+Thus $z\notin q_i$ and $|q_i\cap q_j|\le1$ for $i\ne j$.
+Suppose deletion of the packing and all rows touching it leaves
+a system of $b$ blocks and $\nu(G)=|I|+b$. Assume that
+\[
+         X_i=\{x\notin U_i:q_i+x\in G\}
+\]
+is nonempty for each $i$. Then $G$ is a block system or
+$\tau(G)<3\nu(G)$.
+
+\heading{Proof plan}
+We have a budget of three labels per index and three per
+block. The rows $q_i+x$ with $x\in X_i$ are called alternatives,
+and $x$ is a tip of $i$. The remaining deleted rows have form
+$z+t$, with $t$ a triple different from all $q_i$.
+The \emph{owners} of $t$ are those $i$ with $|q_i\cap t|=2$.
+
+We first describe the restrictions on $t$ forced by the
+packing number. We then choose some of the labels at random.
+Repeated purchases and labels also covering block rows provide
+the savings. Sections 18–20 treat the cases where these savings
+might vanish.
+\newpage
+\sect{3}{Testing an insertion}
+An index is \emph{simple} if $|X_i|=1$ and \emph{long}
+otherwise. A triple $t$ as in Section 2 is internal if some
+simple owner has its tip in $t$, and external otherwise.
+For external $t$ each owner has a nonempty set
+$Y_i=X_i\ol t$ of options.
+
+Try inserting $z+t$ and an alternative $q_i+x_i$ with
+$x_i\in Y_i$ for each owner, retaining the other $U_j$.
+Only the alternatives can clash, that is, touch one another.
+If they do not, some remaining block must prevent completion
+to a packing with one row per block. Otherwise the packing
+grows by one.
+
+Each inserted row meets a block support in at most three points,
+since all its four-sets are undeleted. Call a triple of
+intersection a contact. The retained $U_j$ have none.
+A block prevents completion precisely when its contacts have
+empty intersection. Indeed, omitting a common point gives a
+row meeting no inserted row in a label. At least three contacts
+are necessary, as two triples in five points intersect.
+
+One owner is therefore impossible. With two owners write
+\[
+              t=abc,\quad q_i=bcu,\quad q_j=acv.
+\]
+The displayed letters for points here and below are distinct
+unless identified. A clash occurs exactly when $x_i=v,x_j=u$.
+An obstructing block would need all three contacts. If it
+contains $abc$, it excludes $u,v$ and all contacts include $c$.
+Its only possible contact through $z$ with $z+t$ is $zab$,
+which excludes $c,u,v$ and leaves neither alternative a contact.
+Thus $Y_i=\{v\}$ and $Y_j=\{u\}$. Call these owners
+\emph{reciprocal} at $t$, also when a third owner exists.
+\newpage
+\sect{4}{The possible obstructing blocks}
+With three owners the notation is
+\[
+        t=abc,\qquad q_i=bcu,\quad q_j=acv,\quad q_k=abw.
+\]
+No further owner is possible. Call $u,v,w$ the extra points.
+Two alternatives clash exactly when each uses the extra point
+of the other. Fix a choice without clashes and an obstructing
+block on $W$. Every label of every $U_i$ is excluded from $W$.
+
+\heading{Type 0}
+If $abc\subset W$, then $z,u,v,w\notin W$. Contacts of just
+two alternatives and $z+t$ would have a common point.
+Consequently $W$ contains all three options, each outside
+$\{a,b,c,u,v,w\}$.
+
+\heading{Type $k$, up to permuting owners}
+Otherwise $z+t$ has no contact since any pair of $t$ together
+with $z$ is excluded. We need contacts of all three alternatives.
+In particular $W$ contains at least two points of $t$, as
+each pair of $t$ must meet it. Say $c$ is missing. To contact
+$i,j$ the block needs both $u$ and $v$, and $ab$ excludes
+$z,w$. Thus
+\[
+ W=\{a,b,u,v,l\},\qquad
+ \text{contacts } bux_i,\ avx_j,\ abx_k .
+\]
+Call $i,j$ the supports and $k$ the anchor.
+The support options lie in $\{v,l\},\{u,l\}$ respectively.
+The choice $(v,u)$ clashes. For the other choices a common
+point of all contacts would result from the following forbidden
+option at the anchor.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$(x_i,x_j)$ & $(v,l)$ & $(l,u)$ & $(l,l)$\\
+Forbidden in $x_k\in\{u,v,l\}$ & $v$ & $u$ & $l$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\sect{5}{One block for all choices}
+For now suppose that $t$ has no reciprocal pair. Call an option
+exterior if it is outside $\{a,b,c,u,v,w\}$. Every choice
+without clashes needs such an option by Section 4. We claim
+that all choices without clashes are obstructed by the same
+block whenever any exist.
+
+Distinct possible obstructing blocks of the remaining system
+have disjoint sets of exterior points. Indeed their prescribed
+parts in $\{a,b,c,u,v,w\}$ already meet in at least two points.
+Each exterior option occurs in a choice without clashes, since
+the other owners are not forced to clash with one another.
+Exterior options of different owners can also occur together.
+
+If every owner has an exterior option, choosing three forces
+type 0. Type $k$ would require $(l,l,l)$, which is forbidden.
+Varying one option at a time from the original three, the two
+fixed exterior choices keep the block the same. Hence the block
+contains all $X_i,X_j,X_k$, including any tips in $t$.
+
+If exactly two owners have exterior options, pairing these
+options forces them all into one block, necessarily of the
+second type.
+
+Finally suppose only $i$ has exterior options. Fix choices for
+$j,k$ without mutual clash. They must be $(u,u),(u,v)$ or
+$(w,u)$. With $(u,u)$ no block works. Type $i$ excludes $u$,
+and in types $j,k$ all contacts would contain $u$.
+With $(u,v)$ only type $k$ is possible since type $j$ excludes
+$v$ and type $i$ needs an exterior choice at a support.
+With $(w,u)$ only type $j$ is possible by symmetry.
+Two distinct blocks of the same type share at least three
+prescribed points. Thus varying the exterior option of $i$
+again keeps the block fixed. This proves the claim.
+\newpage
+\sect{6}{Stars and exceptional supports}
+Continue to exclude reciprocal pairs at $t$.
+
+\heading{Stars}
+If every choice has a clash, no exterior option is possible.
+Three singleton sets of options would force a reciprocal pair.
+Thus up to renaming $i$ can choose both $v$ and $w$. The other
+two owners must then both choose $u$. Indeed, if $j$ can
+choose $w$, a choice of $u$ at $k$ gives the directed cycle
+$(v,w,u)$ without clashes. Hence $k$ must choose $v$.
+But then $j$ cannot choose $u$, by the other directed cycle,
+leaving $j,k$ reciprocal. The same argument applies to $k$.
+Call the configuration
+\[
+              Y_i=\{v,w\},\qquad Y_j=Y_k=\{u\}
+\]
+a star with centre $i$ and supports $j,k$.
+
+\heading{Exceptional supports}
+In type $k$, fix a pair of support choices used without
+clashes. Neither chooses $w$, so the anchor choice can vary
+freely. By Sections 4–5,
+\[
+                     Y_k\subseteq\{u,v,l\},\qquad |Y_k|\le2.
+\]
+Every option of $i$ outside $W$ must be $w$, as $v\in W$ and
+all exterior options belong to $W$. If $w$ is available at $i$,
+then necessarily $Y_k=\{u\}$. Otherwise take $w$ at $i$,
+the fixed choice at $j$, and an option different from $u$ at
+$k$. There is no clash, yet $W$ fails to contact the alternative
+at $i$.
+
+Thus at most one support can have an option outside $W$.
+We call it exceptional, of type D. An ordinary support has its
+entire tip set in $W$, including any tip blocked by $t$.
+\newpage
+\sect{7}{The simple indices}
+For a simple index $i$ with tip $x$, choose $o_i\in q_i$.
+Buy the marker
+\[
+                       g_i=(q_i+x)-o_i
+\]
+and the two labels $z+p$ for pairs $p$ of $q_i$ containing
+$o_i$. These three labels cover the block on $U_i+x$.
+In particular $U_i$, its alternative and all internal rows
+certified by $i$ are paid for.
+
+For two reciprocal simple owners in the notation of Section 3
+the tips are $v,u$. Taking $o_i=b$ and $o_j=a$ makes their
+markers coincide at $cuv$. A pair of simple indices is
+reciprocal at most once, since their tips specify the extra
+points $u,v$ and hence $t$. Join each such pair by an edge.
+
+Each simple index has at most three neighbours, one per point
+of its triple. Indeed, a partner sharing $c$ with $q_i$ must
+have a triple containing both $c$ and the tip of $i$.
+The packing property gives uniqueness.
+
+A possible marker $g$ can occur at at most three simple
+indices, since each uses a different pair of $g$. Consider
+the groups of three which can give the same marker and are
+pairwise reciprocal. These groups are disjoint. Two such
+triangles cannot share an edge since a reciprocal edge fixes
+its common marker. Sharing only a vertex would require
+degree at least four.
+
+We will use the fact that the three tips in such a group
+are distinct and form $g$. Indeed the three pairs used exhaust
+all pairs of $g$, and each tip is the missing point of its pair.
+\newpage
+\sect{8}{Paying for reciprocal rows}
+At every simple index take a uniform choice among its three
+omissions. Make choices independent except within the groups
+of Section 7. Inside each group identify the three choices
+at each index with residues modulo three, using zero for its
+common marker. Choose a uniform triple of residues summing
+to one modulo three.
+
+Any two choices are independent. The choices at the three
+simple owners of an external $t$ are also jointly independent.
+Indeed if they were a whole group, their three pairwise
+intersections would form $g=t$, making the triple internal.
+
+For each reciprocal edge between simple indices, its row
+is missed by the two owners with probability $1/9$.
+Charge at most one extra label in this event.
+The probability that both select their common marker
+is also $1/9$. These latter events can each be counted
+as a saving of one label. If three selected markers coincide,
+there are two savings. There are at most two contributing
+edges among the three, since our coupling excludes the case
+of three edges and three coincident markers.
+
+Thus these reciprocal rows cost at most the expected saving
+from repeated markers. We can count separately any saving
+from using a selected marker in a block cover, as this
+requires just one copy.
+
+\heading{Other indices}
+For a long index $i$ the label $q_i$ covers $U_i$ and all
+its alternatives. We will also use labels of the form $z+p$
+for pairs $p$ of $q_i$, buying at least two such labels
+at every long index except for the special choices in
+Sections 9–10 and 18–19.
+\newpage
+\sect{9}{Arrows}
+Write $i\to j$ if $i$ is long, $q_i$ meets $q_j$ in one
+point and $X_i\subseteq q_j$. Thus
+\[
+          q_i=brs,\qquad q_j=bxy,\qquad X_i=\{x,y\}.
+\]
+The destination is unique by pair-disjointness. Call $rs$
+opposite and call $bRX$ with $R\in\{r,s\}$, $X\in\{x,y\}$
+a crossing of the arrow.
+
+Every reciprocal pair with a long owner involves an arrow
+from it to the other, and the row is a crossing. A long
+star support similarly points to the centre, giving a
+crossing. At an arrow centre of a star the pair of $t$ is
+opposite. Its tips are the extra points of the supports,
+so the destination can share no further point with either
+support.
+
+In type 0 the pair of an arrow owner is opposite, as the
+block contains both tips but cannot contain the destination
+triple. In type $k$ an arrow anchor has opposite pair $ab$
+or a crossing. If $c$ is not a tip, both tips are in $W$.
+If $c$ is a tip, the other tip $u$ or $v$ gives an arrow to
+a support. With $l$ the pairs $ac,bc$ are occupied, so
+$ab$ is opposite.
+
+An ordinary arrow support $i$ points to $j$. Its two tips
+are in $\{a,v,l\}$ and its shared point must be $c$, since
+$W$ excludes the destination triple. The pairs $ca,cv$
+belong to $q_j$. Moreover $j$ is no arrow. If ordinary
+it would reciprocate. If exceptional then $Y_i=Y_k=\{v\}$,
+forcing a common contact point $v$.
+
+If $i$ is exceptional, $Y_k=\{u\}$. A long anchor must
+then point to $i$, giving a crossing.
+\newpage
+\sect{10}{Paying for arrows}
+For $i\to j$ as in Section 9 buy $q_i,zrs$. If $j$ buys
+at least one of $zbx,zby$, add the missing one if needed.
+This covers all crossings of $i$ at cost at most three for
+$i$. The premise holds when $j$ has no arrow or points
+through a point other than $b$. For mutual arrows buy
+\[
+                 q_i,\ q_j,\ zrs,\ zxy,\ zbx,\ zby
+\]
+jointly at cost six.
+
+It remains to consider $i\to j\to h$ through the same
+point $b$, with $h\ne i$. We claim no further purchase
+for $i$ is needed. A crossing $bRX$ has both $i$ and $j$
+as owners. The only option of $i$ is the other tip, the
+extra point of $j$. A reciprocal pair involving $i$ would
+require $j$ to point back. A reciprocal pair of the other
+owners is dealt with by its own rule.
+
+In the absence of reciprocals, type 0 is impossible since
+the option is not exterior. In a star the centre would have
+to be $j$ and its pair is not opposite. In the second block
+type $i$ cannot be exceptional, since it has only one option.
+It cannot be an ordinary support since its destination is
+an arrow. If $i$ is the anchor, then $j$ is a support.
+An ordinary $j$ would point through the point of the crossing
+outside the block, not $b$. An exceptional $j$ would have the
+extra point of $i$ as a tip, so $q_h$ contains two points
+of $q_i$. This proves the claim.
+
+The rule therefore works simultaneously, since the only
+purchase required from another arrow by the first rule is
+its opposite label. The case of an exceptional arrow support
+with a simple anchor is included in the charges for type D
+below.
+\newpage
+\sect{11}{Fixed pairs and three tips}
+Each remaining long index $i$ initially buys $q_i$ and
+two labels $z+p$ with $p$ a pair of $q_i$. If some block
+support $W$ contains $p\cup X_i$, call $p$ the fixed pair
+and $i$ an index of type C in $W$. Two candidate blocks would
+share at least three points since $|X_i|\ge2$. The same
+block cannot contain two such pairs or it would contain
+$q_i$. Always buy $z+p$ for a fixed pair. Thus type 0 with
+a long owner is paid.
+
+In type $k$ an ordinary long support $i$ without an arrow
+has fixed pair $bu$. A long anchor without an arrow which
+omits $zab$ must have $c$ among its tips, with one or two
+other tips inside $W$. Otherwise $ab$ would be fixed.
+With three tips such an anchor has no fixed pair anywhere.
+A corresponding block would share at least one of $a,b$
+and two tips with $W$ and would need to contain $c$.
+With four or more tips an index cannot be a star centre
+or have an uncovered anchor demand.
+
+\heading{Three tips}
+We show that a long index without an arrow and with three
+tips can meet all its remaining demands as star centre and
+anchor while omitting one pair. Write its triple as $rsu$
+and its tip set as $L$. Mark a point $r$ of the triple if
+some $q_j$ contains $r$ and two points of $L$, calling $q_j$
+its mark. The mark is unique since two pairs of $L$
+intersect.
+
+In an anchor demand on $rs$ for which $rs$ is not fixed,
+$t=rsa$ with $a\in L$. Its block contains $r,s$ and both
+points of $L$ other than $a$. At least one of $r,s$ is
+marked, since at most one anchor option is exterior.
+\newpage
+\sect{12}{Meeting the demands with three tips}
+Every mark at an endpoint in the anchor demand just described
+uses $a$, since otherwise the block would contain the mark.
+It is therefore the corresponding support triple by
+pair-disjointness.
+
+Suppose first there is a star on $rs$ not covered by
+an arrow support. Then $t=rsa$ with $a\in L$, and both
+endpoints are marked by the two supports $rav,saw$, with
+$L=\{a,v,w\}$. These supports are simple with tip $u$.
+This precludes a fixed pair, since a block for that pair
+would contain $r$ or $s$ and all of $L$.
+
+No other pair can now have an outstanding star or anchor
+demand. It would share a marked endpoint whose mark is
+again a support. Its simple tip $u$ makes the new triple
+internal. We may pay the star's pair and omit another.
+
+It remains to consider three tips without a fixed pair
+and only anchor demands. If every pair had a demand, at
+least two points $r,s$ would be marked. The demand on $rs$
+has both marks as supports with distinct extra points $v,w$
+and $L=\{a,v,w\}$. The anchor can use $v$ or $w$.
+Both supports must therefore have the exterior point $l$
+of the obstruction as their only option. An exceptional
+support is impossible by Section 6, and an interior option
+at either support would forbid that very option at the
+anchor by Section 4.
+
+The demand on $ru$ uses the same mark at $r$, still an
+ordinary support, as the anchor again has two options.
+Its block contains $l$ even if that tip is now blocked,
+as well as two points of $L$. The two blocks share $r,l$
+and at least one point of $L$. They would coincide, putting
+all of $rsu$ inside. This contradiction proves the assertion.
+\newpage
+\sect{13}{Pairs of supports within one block}
+Fix $W$. Every pair $p$ in $W$ occurring in the packing
+belongs to a unique $q_i=p+c$ with $c\notin W$. Call $p$
+a slot and $c$ its tag. At most two slots have a given tag,
+and if two, they are disjoint. Thus the supports of type $k$
+are paired slots $bu,av$ of common tag $c$.
+
+Ignore rows already paid by arrows, reciprocals or the
+anchor choices of Sections 11–12. An ordinary support is
+simple with tip in $W$ (type S) or of type C. A type C
+in a support pair has $l$ among its tips, since otherwise
+they lie in the opposite slot, giving an arrow. It also
+has a tip in that slot.
+
+At C buying $zbu$ and omitting $zbc$ exposes endpoint $b$
+of $bu$. We may choose either endpoint. The fixed pair
+and its partner are unique, and in other blocks where that
+index is exceptional we charge regardless of its choice.
+We handle stars separately in Section 16.
+
+\heading{C–C}
+Choose the exposed endpoints $b,a$ so that $v$ is a tip of
+$i$ and $u$ a tip of $j$. For $t=abc$ the supports can
+choose $(v,l),(l,u),(l,l)$, excluding every anchor option.
+Hence that crossing cannot occur.
+
+\heading{C–S}
+If the simple tip is in the C slot, expose that point,
+making any remaining crossing internal. Otherwise the simple
+tip is $l$. Expose either endpoint at C, leaving at most
+two crossings. The anchors must be simple. An unpaid long
+anchor of two tips has $c$ as one, with $u,v$ impossible
+as they give arrows, and $l$ forbidden since both supports
+can choose $l$. The simple support and anchor both omit
+their needed pairs with probability $1/9$.
+\newpage
+\sect{14}{The remaining support pairs}
+\heading{S–S}
+If the tips are each in the opposite slot, the crossing is
+internal or reciprocal. If both are $l$, at most four
+crossings remain, with simple anchors by the same reasoning
+as for C–S. The three simple choices are independent by
+Section 8, giving a cost at most $4/27$. If just one tip
+is $l$, at most two crossings remain external. Using only
+the two simple supports gives a cost at most $2/9$.
+
+\heading{D–S}
+Take $i$ exceptional. Its option $w$ outside $W$ is unique.
+The anchor is simple with tip $u$ by Sections 6 and 9.
+The simple support has tip $l$. A tip $b$ would make the
+row internal, while $u$ would give a common contact point
+in every choice without clashes. The possible anchors $abw$
+use disjoint pairs $ab$ by pair-disjointness of the packing.
+There are at most two crossings, costing at most $1/9$
+each from the simple support and anchor.
+
+\heading{D–C}
+Again there are at most two crossings on disjoint pairs with
+simple anchors. If at most one, expose the endpoint at C
+avoiding it. If two, choose the exposed endpoint at C to
+avoid any crossing missed by its anchor, unless both anchors
+omit the required labels. In that case either choice at C
+leaves at most one further purchase. The expected cost is at
+most $1/9$. This is the only rule in which a C choice depends
+on random choices at simple indices.
+
+Each charge in Sections 13–14 is for labels that may have
+to be added to the initial purchases. Any crossing still
+uncovered can be paid by one of its own labels. The
+probability estimates require no independence between
+different crossings.
+\newpage
+\sect{15}{Counting the charged pairs}
+In $W$ let $g$ count the C–S, S–S and D–S pairs with a
+charge. Each costs at most $2/9$. Each has a simple slot
+with tip $l$, hence a possible marker equal to the complement
+in $W$ of the other slot. These markers are distinct for
+distinct charged pairs, since a slot determines its partner.
+
+Let $h$ count D–C pairs charged $1/9$ for having two
+possible anchors. Each such pair accounts for four slots
+forming a four-cycle. Indeed the two anchor slots join
+the two support slots, using each endpoint once. They
+are themselves paired slots of tag $w$, both simple, with
+tips in one another's slots. To see the latter, each
+anchor tip is the endpoint of the D slot in the other
+anchor. This anchor pair incurs no charge.
+
+The anchor pair determines the original support pair. Its two
+tips recover the D slot and the remaining two endpoints give
+the C slot. Thus all four slots of the cycle are disjoint
+as edges from those accounted for by any other charged pair.
+Two four-cycles cannot be edge-disjoint in the complete
+graph on five points. The complement of one is a four-edge
+star and a matching of size two. It follows that
+\[
+           h\le1,\qquad g\le5,\qquad h=1\ \Longrightarrow\ g\le2 .
+\]
+For the last implication each further pair needs two
+disjoint edges, hence at least one of the two edges outside
+the four-edge star.
+
+We still need to account for the stars of Section 6 and the
+type 0 obstructions supported entirely by simple indices.
+\newpage
+\sect{16}{Stars centred at an index with two tips}
+Take a centre $q_i=bcu$ without an arrow, with
+$X_i=\{v,w\}$. Suppose the omitted pair is $bc$.
+Unresolved stars on this pair are $t=abc$ with
+$a\notin q_i\cup X_i$, supported by $q_j=acv,q_k=abw$
+up to interchanging $v,w$. Both supports are simple with
+tip $u$, since a long support would be an arrow paying
+the crossing.
+
+If any such star has $o_j=v,o_k=w$, buy $zbc$ once.
+If any has $o_j=o_k=a$, the purchased markers $cuv,buw$
+cover $q_i+v,q_i+w$, respectively, so release $q_i$.
+The row $U_i$ is still covered by its other purchases.
+
+All potential supports for this fixed omission have tip $u$
+and therefore independent choices, since each coupled group
+has distinct tips. For each support the outside point $a$
+is determined, as is its one point in $X_i$. Interchanging
+the corresponding two choices at every such support gives
+a permutation of the product space interchanging the two
+existence events. Their probabilities agree. The expected
+net cost of these stars is nonpositive.
+
+This remains valid conditionally when the omitted pair is
+chosen adaptively in the D–C case. The two possible anchors
+there have a common tag $w'$ outside $q_i$, disjoint slots
+and tips in the D slot outside $q_i$. Neither is a star
+support for $i$. A coupled group cannot contain two star
+supports. If it contains both anchors the third tip must
+be $w'$, their common point. It cannot then be a star
+support. Hence the support choices in the calculation are
+jointly independent of the two anchor choices. No independence
+between different centres is needed.
+\newpage
+\sect{17}{The block budget}
+In $W$ let $d$ count simple slots with tip in $W$ and $M$
+their number of distinct possible markers in $W$. Then
+\[
+           M\le d\le\min(3M,10),\qquad g\le\min(5,M).
+\]
+If $h=1$ the two anchors give $M\ge2$ and their supports
+give $d\le8$. Each remaining type 0 row costs at most $1/27$
+by Section 8. Their number $f$ is at most $10-M$, since
+a marker would make $t$ internal. They are triangles of the
+graph of the $d$ slots, giving the following bounds by
+enumerating all $2^{10}$ graphs.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+$d$ & 0&1&2&3&4&5&6&7&8&9&10\\
+$f\le$ & 0&0&0&1&1&2&4&4&5&7&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $h=1,d\le6$ we have $f\le2$. Three triangles on at most
+six edges require a complete graph on four points. Its six
+edges would include both disjoint anchor slots and hence also
+the two excluded support slots.
+
+Choose one representative simple index per distinct marker
+in $W$. Their choices are jointly independent. If all three
+of a coupled group could have a marker in $W$, their tips
+would form the coupling marker in $W$. Each triple already
+has two points there and cannot have a third, so all three
+would represent the same marker.
+
+The number $B$ of successful representatives has distribution
+$\mathrm{Bin}(M,1/3)$. By Section 2 we save at least
+$\min(2,B)$ labels, in addition to the savings from
+duplicates. In units of $1/27$ the cost is at most
+$6g+3h+f$. For $M=1,2,3,4,\ge5$ the bounds above give
+$7,17,25,30,35$. The expected savings in these units are
+$9,18,26,32+2/3,\ge38$. Thus any $M>0$ gives strict saving.
+\newpage
+\sect{18}{No simple marker in any block}
+Suppose $M=0$ at every block. Both obstruction types use
+only long indices. In type $k$ a simple anchor or ordinary
+simple support would give a marker in $W$. An exceptional
+support is long since one option is inside $W$ and another
+outside. Such a support is dealt with by the anchor's
+crossing. Two ordinary supports with three tips each are
+impossible since both would have $l$ and their interior
+options available, forbidding every anchor option.
+
+For a two-tip C index with fixed pair $p$ in $W$ and tips
+$x,y$, prescribe $p+x,p+y$ in the block cover. This pays
+for both alternatives. Keep the usual two labels through
+$z$, retaining the C–C rule, and save $q_i$ at this one
+index. Instead of Section 16 charge directly for stars on
+its omitted pair with two simple supports. There are at most
+two such stars. Fix an endpoint of the omitted pair. The
+support there must contain one of the two tips of the centre,
+determining that support and the star by pair-disjointness.
+Each costs at most $1/9$. The omissions at C are deterministic
+here since the adaptive rule requires simple anchors.
+This gives a strict saving.
+
+We may thus assume there is no C with two tips. If there
+is a C with three tips, distinguish it. Otherwise distinguish
+any long index without an arrow, if one exists. No particular
+pair at this index is needed for type $k$ as a support.
+An exceptional support is already paid by its anchor.
+For an ordinary support, either its partner is an arrow
+paying the crossing, or both would be C with three tips,
+which is impossible.
+\newpage
+\sect{19}{Saving at a long index}
+As anchor, a C with three tips cannot have a contact pair
+different from its fixed pair by Section 11. Nor can that
+fixed pair be the contact pair. The two blocks would share
+the pair and at least two tips and hence coincide. All three
+tips would be inside, contradicting $|Y_k|\le2$. When
+there is no C, two ordinary supports would both be arrows,
+impossible by Section 9.
+
+If our distinguished index omits its pair of type 0, the
+other two owners still pay. Stars with two simple supports
+cost at most $2/9$ per omitted pair by Section 18 for two
+tips. For three tips there is at most one mark per endpoint,
+and for more tips no star. If no arrow points here, buy $q_i$
+and just one label $z+p$, saving one at risk at most $4/9$.
+If $j$ points here through $b$, buy $q_i$ and both labels
+through $z,b$ from this triple. Then $j$ saves one by Section
+10 at risk at most $2/9$ at $i$.
+
+Thus every long index may now be assumed to have an arrow.
+An arrow to a simple index saves one with probability $1/3$
+when both labels through the shared point and $z$ are paid.
+If all arrows point to arrows there are no type $k$ obstructions
+by Section 9. Buy $q_i$ and the opposite label at every arrow.
+For a mutual pair add both crossing labels at one end.
+Type 0 and stars are paid by opposite labels. Any nonmutual
+arrow saves one.
+
+If all arrows are mutual and some exist, drop one opposite
+label. Type 0 has other owners. A star centred here has two
+simple supports. A long support would point here, and the
+mutual partner contains both extra points of the supports,
+so cannot be either. Charge these stars at most $2/9$,
+again saving strictly.
+\newpage
+\sect{20}{Finishing the point-link lemma}
+All indices are now simple and every external row has a
+reciprocal pair. If a reciprocal edge $ij$ exists, fix the
+two choices giving its common marker. These also pay its row.
+Each of $i,j$ risks at most one other edge under the fixed
+choice. Indeed each neighbour uses a distinct common point
+of the owner's triple. A risky edge cannot use the omitted
+point or the common point already used by the fixed edge.
+
+At every remaining vertex choose an omission risking no
+incident reciprocal edge if possible. Each vertex with no
+such choice has three neighbours and three distinct risks,
+since each edge is put at risk by just one choice at its end.
+Assign those vertices distinct incident edges, avoiding the
+at most two edges at risk from the fixed pair. Hall's condition
+holds. Before discarding those two edges one vertex has three
+incident edges and two have at least five. Any set of
+$s\ge3$ has at least $\lceil3s/2\rceil$ incident edges.
+Use the assigned edge to specify the omission at each such
+vertex. No edge is at risk from both ends, while the
+duplicate marker saves one.
+
+Finally suppose there are no reciprocal edges. Assign each
+internal row to one of the simple positions certifying that
+it is internal. Each group consists of $U_i$, its sole
+alternative and at most three assigned internal rows, all
+on the same five points. Fewer than five rows in any group
+permit covering it with two labels by pairing the rows.
+Otherwise every group is a block. Distinct groups and blocks
+of the remainder can share no label without another saving,
+since a prescribed label can be included in an optimal block
+cover. Hence $G$ is a block system.
+
+This proves the point-link lemma.\hfill$\square$
+\newpage
+\sect{21}{A consequence for equality}
+Call a family of four-sets hereditarily tight if $\tau=3\nu$
+and every subfamily satisfies $\tau\le3\nu$. Let $G$ have
+the fewest rows among such families which are not block
+systems, if any exist. Write $m=\nu(G)$.
+
+Each active label belongs to at least two rows. Indeed, if
+a label occurs only in a row $U$, delete $U$ and all rows
+touching it. The other three labels of $U$ cover the deletion.
+The remainder has packing number at most $m-1$ and needs
+at least $3(m-1)$ labels. By heredity and minimality it
+is a system of $m-1$ blocks.
+
+Any two deleted rows must touch. Otherwise each would exclude
+at most two rows per block, leaving an untouched row in every
+block to extend the pair to a packing of size $m+1$.
+A pairwise touching family has a common label or lies on
+five points. Indeed two distinct rows have shape $D+x,D+y$,
+and a row missing $D$ needs $x,y$ and two points of $D$.
+If one does so no other row $D+u$ is possible. Thus for
+the deletion to cost three labels it must be a full block,
+inconsistent with a label unique to $U$.
+
+\heading{Corollary}
+At every point $v$ and every nonempty pair-disjoint packing
+$Q$ in its triple link $L_v$, more than $2|Q|$ pairs are
+needed to cover the triples outside $Q$ touching $Q$.
+
+Indeed, otherwise adjoin $v$ to each purchased pair and also
+buy each triple of $Q$. These labels cover the lifted packing
+and its neighbours. Heredity and equality force the remainder
+to be hereditarily tight with packing number $m-|Q|$, hence
+a block system. The point-link lemma applies with $z=v$,
+since the preceding label multiplicity supplies all alternatives.
+This is a contradiction.
+\newpage
+\sect{22}{The link conditions and the packing rows}
+Suppose the equality assertion of the theorem fails. By
+the inequality in~\cite{prev} we may take $G$ as in
+Section 21 with $m\le23$. Let $n$ count the active points.
+At each such $v$ write $p_v=\nu(L_v)$ and $t_v=\tau(L_v)$.
+By Section 21 and the deletion theorem~\cite[Theorem 1]{ten},
+every maximum packing $Q$ of $L_v$ satisfies
+\begin{equation}
+      t_v\ge\tau(L_v\ol Q)\ge2p_v+1,\qquad p_v\ge11.
+\end{equation}
+A balanced bipartition of ten points covers all triples with
+twenty internal pairs. Hence each link uses at least eleven
+points and $n\ge12$.
+
+At any active pair $uv$ let $\Gamma$ have edges $xy$ for
+$uvxy\in G$. There is no nonempty matching $J$ in $\Gamma$
+with at most $|J|$ vertices covering every other edge incident
+to its ends. Indeed use $Q=\{uxy:xy\in J\}$ in $L_v$.
+A touching triple outside $Q$ avoiding $u$ is covered by
+a pair $xy$ of $J$. A touching triple through $u$ is
+covered by $uc$ for some cover vertex $c$. This contradicts
+Section 21.
+
+Fix any maximum packing $M$ in $G$. A private replacement
+touches just one row of $M$ and lies outside $M$. A book
+is a row $H+d$ with at least three private replacements
+through $H$. All its replacements then have that form since
+they touch pairwise. It is clean if no other row of $M$
+contains two points of $H$. Let $b$ count books and $\ell$
+books with at least five private replacements. The other rows
+are counted by $s,a,z$ according as they have at least two,
+one or zero private replacements, so $m=b+s+a+z$.
+\newpage
+\sect{23}{Using independent sets of replacements}
+At $v$ let $d_v$ count packing rows through $v$, $c_v$
+clean books $H+v$ with tip $v$, $P_v$ the projections of
+the $d_v$ rows, and $A_v$ the triples of $L_v$ sharing no
+pair with $P_v$. By~\cite[Sections 5–6]{eight},
+\begin{align}
+ 3b+s+\ind_{a>0}&\le m,\\
+ t_v\le B_v&:=3d_v-2c_v+\tau(A_v),\\
+ \tau(L_v\ol P_v)&\le3d_v-3c_v+\tau(A_v).
+\end{align}
+Indeed the unconditional cover there costs at most
+$4m-3b-s-\ind_{a>0}$, and here the lower bound is $3m$.
+
+On the $a$ rows write the sole replacements as $F_i+v_i$
+with $v_i$ the point added. Choose a largest subset on which
+no two touching replacements add the same point. Let its
+cardinality be $k$. The proof in~\cite[Sections 4–6]{prev}
+uses only this condition on the indices entering the graph
+of witnesses. Its maximum degree is at most three. A maximum
+cut yields a side of size at least $\lceil k/2\rceil$
+inducing degree at most one. Taking one more vertex if needed
+still gives a pseudoforest. Thus the same cover, using an
+orientation of outdegree at most one, gives
+\begin{equation}
+  3\ell+j(k)\le m,\quad
+  j(0)=0,\quad j(1)=1,\quad
+  j(k)=1+\lceil k/2\rceil\quad(k\ge2).
+\end{equation}
+
+Write $S_v=\{F_i:v_i=v\}$. Then $k=\sum_v\nu(S_v)$.
+A maximal matching of same-tip touching pairs leaves at most
+$k$ unmatched, and each matched pair costs one pair of points
+together. By this and the ordinary bound through packing
+number two~\cite{nine},
+\begin{equation}
+  C:=\sum_v\tau(S_v)\le\lfloor(a+k)/2\rfloor,\qquad
+                  C\le2k\quad(k\le2).
+\end{equation}
+\newpage
+\sect{24}{The support bound}
+Each member of $A_v$ lifts to a private replacement adding
+$v$. As in~\cite[Section 3]{prev}, the $s$ rows cost at most
+two each in these covers. A clean book has at most $n-4$
+replacements and saves two in (3). An unclean book has at
+most $n-6$ replacements by privacy. A book with at most
+four saves at least $n-10$ relative to this last price.
+Using $\sum_v d_v=4m$, $C\le a$ and (2),
+\begin{align}
+ \sum_v B_v
+ &\le12m+(n-6)b+2s+C-(n-10)(b-\ell)\notag\\
+ &\le13m+(n-7)b+s-z-(n-10)(b-\ell)\notag\\
+ &\le14m+(n-10)\ell-\ind_{a>0}-z. \label{eq:total}
+\end{align}
+By (1)–(3) and (\ref{eq:total}),
+$23n\le14\cdot23+7(n-10)$, giving $n\le15$.
+
+At $n=14$ we have $\sum_v B_v\le350$. Equality would require
+$b\ge\ell=7$ and $a=z=0$, impossible by (2). Thus the sum
+is at most $349$ and
+\begin{equation}
+                   \sum_v(p_v-11)\le13\quad(n=14).
+\end{equation}
+
+At $n=15$ we have $m=23$, since $14\cdot22+5\cdot7<345$.
+We claim $\sum_v B_v\le348$ for every $M$. If $\ell\le5$
+the bound is $347$ by (\ref{eq:total}). If $\ell=7$ then
+$b=7,s\le2$ and $k\le2$ by (5), so (6) gives $C\le4$.
+The sum is at most $276+63+4+4=347$. For $\ell=6$ we have
+$k\le8$. If $a>0$, then for $b=6,7$ respectively we get
+\begin{align*}
+ &330+2s+\lfloor(17-s+8)/2\rfloor\le348 \quad(s\le4),\\
+ &334+2s+\lfloor(16-s+8)/2\rfloor\le347 \quad(s\le1).
+\end{align*}
+For $a=0$ use $C=0$ and $s\le23-3b$. This proves the claim.
+\newpage
+\sect{25}{Completing the equality proof}
+Still at $n=15$, some $v$ has $t_v=23,p_v=11$ since otherwise
+$\sum_v B_v\ge360$. Take a maximum packing $Q$ of that link.
+Cover all rows touching the lifts by the eleven triples $Q$
+and at most twenty-three pairs of $L_v$ lifted through $v$.
+The remainder avoids $v$ and has packing number at most
+twelve. If at most eleven, then $\tau(G)\le11+23+3\cdot11<69$.
+
+Extend the lifted $Q$ by twelve remaining rows to a maximum
+packing $M$. Now $d_v=11,P_v=Q,A_v=\varnothing$.
+By (1) and (4), $23\le33-3c_v$, so $c_v\le3$ and $B_v\ge27$.
+The other fourteen points satisfy $B_u\ge23$. Their sum
+with $B_v$ is at least $349$, contrary to Section 24.
+
+\heading{Small links}
+Now $12\le n\le14$. The hypotheses used in
+\cite[Sections 8–13]{prev} are (1), the matching test of
+Section 22 at each pair, and (8) for full links at $n=14$.
+The further graph tests there follow from (1) and the ordinary
+bound through nine triples~\cite{nine}. In particular the
+graphs at $uv$ are identical at both ends. Those sections give
+$|L_v|\ge78$ on eleven or twelve active points and $|L_v|\ge73$
+on thirteen. For $N=|G|$, averaging the packings of $D_n$
+rows used in~\cite[Section 13]{prev} over permutations gives
+the incompatible bounds
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $D_n$ & lower bound on $4N$ & $4\lfloor23\db n4/D_n\rfloor$\\
+\midrule
+12&51&936&892\\
+13&65&1\,014&1\,012\\
+14&91&1\,022&1\,012\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves the classification. Conversely each block costs
+three and has packing number one. Distinct blocks of a block
+system share no labels, giving equality in union.
+\newpage
+\sect{26}{One more unit for neighbourhoods}
+Suppose now that the inequality fails for four-sets with
+packing number at most $29$. Choose a counterexample $\F$
+with fewest rows. Write $m=\nu(\F)$, so $24\le m\le29$ by
+\cite{prev}. Every proper subfamily satisfies the inequality.
+Each active label occurs at least twice, as otherwise its
+row and all neighbours cost at most three.
+
+Fix an active point $v$ and write $T=L_v$, $p=\nu(T)$,
+$t=\tau(T)$. For a packing of $j>0$ triples in $T$, covering
+the other triples touching it costs more than $2j$ pairs.
+Otherwise lift the pairs through $v$ and buy each of the
+$j$ triples. This covers the lifted rows and all their
+neighbours. By minimality the remainder costs at most
+$3(m-j)$, a contradiction.
+
+\heading{Extra unit}
+In fact the cost in $T$ exceeds $2j+1$ whenever $j\ge m-23$.
+If not, the same lifting would leave packing number at most
+$m-j\le23$ and require at least $3m+1-(3j+1)=3(m-j)$ faces
+in the remainder. By the equality result this forces a
+system of exactly $m-j$ blocks. All alternatives for the
+point-link lemma exist by label multiplicity. The lemma
+contradicts $\tau(\F)>3m$.
+
+The original deletion theorem~\cite[Theorem 1]{ten} gives
+$p\ge11$, so the extra unit gives $t\ge2p+2$. In fact
+$p\ge12$. Remove any triple $A$ and all its neighbours.
+The residue has covering number at least $2p-1\ge21$ and
+thus packing number at least ten by~\cite{nine}. In case
+of ten, the deletion theorem gives ten packed triples with
+the rest covered by twenty pairs. Add $A$ and buy its three
+pairs, contrary to the extra unit. Hence the residue packs
+at least eleven triples.
+\newpage
+\sect{27}{A bound for all the packing numbers in the links}
+Write $p_v,t_v$ for the parameters in Section 26 and $n$ for
+the active order. Each link has at least twelve points since
+a balanced split of eleven leaves only $25$ internal pairs.
+Thus $n\ge13$. Put
+\[
+                        \delta=\sum_v(p_v-12).
+\]
+For the packing prices $B_v$ from Section 23 we claim that
+some maximum packing of $\F$ satisfies
+\[
+                      \sum_v B_v\ge26n+2\delta+4.
+\]
+If all $t_v\ge2p_v+4$, any packing of maximum size works.
+Otherwise fix $v$ with $t_v\le2p_v+3$ and take a maximum
+packing of its link. Lifting as in Section 26 and paying
+$p_v+t_v$ leaves packing number exactly $m-p_v$, since
+$3(m-p_v-1)+p_v+t_v\le3m$. Extend the lifted packing
+to a maximum by the remaining rows. Then
+$d_v=p_v$, $A_v=\varnothing$ in (3)–(4).
+The extra unit gives $2p_v+2\le3p_v-3c_v$, whence
+\[
+      B_v\ge3p_v-2\lfloor(p_v-2)/3\rfloor\ge2p_v+6 .
+\]
+This proves the claim.
+
+In (2) and (5) the upper bounds become $m-1$ since we
+have a strict counterexample. In (6) the bound $C\le2k$
+holds through $k=9$ by~\cite{nine}. Maximising the first
+line of (\ref{eq:total}) under these constraints for
+$24\le m\le29$ gives
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$n$ &13&14&15&16&17&18\\
+$\sum_v B_v$ at most &423&430&438&446&454&462\\
+$\delta$ at most &40&31&22&13&4& impossible\\
+\bottomrule
+\end{tabular}
+\end{center}
+For larger orders the upper bound increases by at most nine
+per point since $\ell\le b\le9$.
+\newpage
+\sect{28}{A graph inequality}
+A graph reduction is a nonempty matching and at most as many
+vertices covering all other edges incident to its ends. Every
+graph $\Gamma$ of a pair $uv$ in $\F$ has no reduction, by
+the lifting in Section 22. We need the following consequence.
+
+\heading{Lemma}
+In a graph without a reduction on its active vertices, for any nonempty set
+$Z$ of size $s$, fewer than $s$ components after deleting
+$Z$ are trees, counting isolated vertices. In particular at
+least $q-2s+1$ edges remain if the graph has $q$ vertices.
+
+\begin{proof}
+Every nonempty independent set $I$ has $|N(I)|>|I|$.
+Otherwise take a nonempty $I$ maximising
+$|I|-|N(I)|\ge0$. Hall's theorem matches $N(I)$ into $I$,
+since removing the neighbours in $I$ of a deficient subset
+would increase the difference. Buying $N(I)$ gives a reduction.
+Here we consider graphs on their active vertices, as throughout.
+
+There are $b$ trees with a perfect matching and $c$ without.
+In each of the first $b$ take the perfect matching. It is
+unique, so removing its edges lowers the matching number.
+By König's theorem the remaining tree edges can be covered
+by at most one fewer vertex than the number matched.
+
+In each of the other trees fix a maximum matching and follow
+alternating paths from an exposed vertex. The even-distance
+reachable vertices form an independent set with one fewer
+neighbour in the tree. Each odd-distance vertex is matched
+to its successor, and each even-distance vertex can be exposed
+by flipping its path. This includes isolated vertices.
+
+For any $k>0$ of these trees the union of their independent
+sets has at least $k+1$ neighbours in $Z$ by strict expansion.
+Match one exposable vertex per tree to distinct vertices of $Z$,
+taking a maximum matching in each tree leaving it exposed.
+Cover each whole tree at its matching cost by König's theorem.
+Buying $Z$ gives a reduction if $b+c\ge s$, as desired.
+\end{proof}
+\newpage
+\sect{29}{Deleting both ends of an edge}
+Fix $T=L_v$ as in Section 26. At a neighbour $u$ let
+$\Gamma$ have the $g$ edges $xy$ with $uxy\in T$, and let
+$q$ be its active order. We have $5\le q\le15$ by the
+ordinary graph test~\cite[Section 8]{prev} and Section 27.
+Every degree is at least two, since a leaf gives a reduction.
+Also $g\ge q+1$. A cycle component admits a reduction
+by alternating matching edges, covering the other edges
+one by one, with the two edges at an unmatched vertex
+covered together on an odd cycle.
+
+For any $xy\in\Gamma$ remove $x,y$ and their incident edges.
+In the remaining graph take a reduction of largest size $j$,
+with matching $J$ and cover $C$, allowing $j=0$ if none exists.
+After removing the ends of $J$ there is no reduction, since it
+could be appended. Discard isolated vertices to obtain the
+graph $\Gamma'$ of order $r$.
+
+In $T$ remove $A=uxy$, the $j$ triples $uab$ for $ab\in J$,
+and all neighbours of these $1+j$ triples, obtaining $R$.
+The deletion costs at most $3+2j$ pairs, including the
+selected triples. Use the three pairs of $A$, the $j$ pairs
+$ab$ and the pairs $uc$ for $c\in C$. Thus Section 26 gives
+$j+1<m-23$, in particular $j\le4$, and
+\[
+ \tau(R)\ge 2p+2-(3+2j)=2(p-1-j)+1\ge2\nu(R)+1.
+\]
+Consequently $\nu(R)\ge10$ by~\cite{nine}. For every
+maximum packing $P$ of $R$, $\tau(R\ol P)\ge2\nu(R)+1$.
+Otherwise appending $P$ gives a packing of $1+j+\nu(R)$
+in $T$ contradicting the extra unit. Hence $\nu(R)\ge11$
+by~\cite{ten}, and $j\le p-12$.
+\newpage
+\sect{30}{Counting the isolated vertices}
+The matching $J$ needs exactly $j$ vertices to cover its
+other incident edges in $\Gamma-\{x,y\}$. With fewer, adding
+$xy$ and buying $x,y$ gives a reduction in $\Gamma$. Hence
+at least $2j$ edges there have an endpoint in $J$.
+
+Let $I$ count the isolated vertices discarded after removing
+$x,y$ and the ends of $J$. Then
+\[
+                         r=q-2-2j-I,\qquad I\le j+1.
+\]
+Indeed delete $Z=\{x,y\}\cup C$ instead. For each of the $j$
+matched edges with neither endpoint in $C$ we have an isolated
+edge. A matched edge with just one end in $C$ leaves a
+singleton. These tree components number at least as many
+as the vertices of $C$ outside the matching. Together with
+the isolated vertices outside $C$ they give at least $I$
+tree components. Apply Section 28 with $s=j+2$.
+
+\heading{When $j=1$}
+We have $I\le1$. Write $ab$ for the chosen edge. First
+suppose $a$ is a leaf at $b$ in $\Gamma-\{x,y\}$. All
+discarded isolates together with $a$ form an independent
+set with neighbours in $\{x,y,b\}$. Use strict expansion.
+
+Otherwise $a,b$ have the same sole further neighbour $c$,
+since one vertex must pay for all other incident edges.
+There is at most one isolate already after removing $x,y$,
+again by expansion. A new isolate can only be $c$, in which
+case $abc$ was a triangle component after that removal.
+If both occur, the old isolate $w$ is adjacent to both $x,y$.
+Some vertex of the triangle is adjacent to $x$ or $y$, since
+a triangle component in $\Gamma$ is impossible. Say $a$
+is adjacent to $x$. Match $ax,wy,bc$ and buy $x,y,a$,
+a reduction. This proves the sharper bound.
+
+\newpage
+\sect{31}{Bounds inherited by the smaller graph}
+At $p=12$ we have $j=0$ for every edge. Here all degrees
+in $\Gamma$ are at least three. Otherwise take a degree-two
+point $a$ with neighbours $b,c$. One of $b,c$, say $b$,
+has a neighbour outside the three points, since there is
+no triangle component. Deleting the ends of that edge at
+$b$ makes $a$ a leaf, impossible. Thus $I=0$ in this case.
+
+Use the lower bounds $w_p(q)$ of~\cite[Sections 8–9]{prev}.
+For clarity these inputs are
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$p$ and $q$ &5&6&7&8&9&10&11&12\\
+\midrule
+11&10&14&16&18&19&20&23&21\\
+12&8&12&14&16&18&19&22&21\\
+13&8&11&12&15&17&19&21&17\\
+14&8&11&12&13&14&16&20&17\\
+$\ge15$&8&11&12&13&14&15&16&17\\
+\bottomrule
+\end{tabular}
+\end{center}
+Set $w_p(0)=0$ and use $w_p(q)=q+1$ for $q=13,14,15$.
+The table applies to $\Gamma$, and also to $\Gamma'$ at $u$
+in $R$ when $r>0$. Indeed Section 29 gives the maximum
+packing test (1) in $R$ and $\Gamma'$ has no reduction.
+These are the two hypotheses of the graph tests at this
+point. Since $\nu(R)\le p-1-j$, monotonicity in the first
+index gives
+\[
+  g\ge w_p(q),\qquad
+  g-\deg(x)-\deg(y)+1\ge 2j+w_{p-1-j}(r).
+\]
+Minimise the last right side over the possibilities of
+Sections 29–30 with $r=0$ or $r\ge5$, calling the minimum
+$c_p(q)$. If none exist this order is impossible.
+\newpage
+\sect{32}{The endpoint bound and repeated designs}
+Write $d_x=\deg_\Gamma(x)$ for this section. Every edge
+satisfies $d_x+d_y\le g+1-c_p(q)$. The average of $d_x+d_y$
+over edges is $\sum d_x^2/g\ge4g/q$.
+
+For $q=8,p=13$ we also have $g\ge19$. Indeed $j\le1$ and
+$j=1$ would give $3\le r\le4$, impossible. Without an isolate
+the remaining graph has at least $w_{12}(6)=12$ edges,
+otherwise at least $w_{12}(5)=8$. At most eight edges
+can leave an isolate, since each such vertex has degree two
+and specifies the deleted edge. Averaging the remaining edge
+count gives $g/2+1\ge12-32/g$, which fails for $15\le g\le18$.
+
+\heading{Repeated designs}
+Embed the active points into $N=14$ points for $n=13,14$,
+$N=16$ for $n=15,16$, and $N=20$ for $n=17$.
+Put $D=N-3$. Take a packing of
+four-sets covering every triple once. At order 14 this is
+the 91-row packing of Section 25. At order 16 use the
+four-sets of sum zero in $\mathbb F_2^4$. Section 36 gives
+the construction at order twenty.
+
+Apply a uniformly permuted design to $\F$, packing all
+members in the design. Delete these and their neighbours
+and repeat on the remainder with fresh independent permutations
+of the full design. For a fixed row $U$ its design inclusion
+probability is $1/D$. Given exclusion, each of its four faces
+has a design completion outside $U$. These four tips are
+distinct since otherwise two design rows would touch.
+Their assignment to the faces is a uniform injection by
+permutation symmetry fixing $U$ pointwise.
+\newpage
+\sect{33}{From a row price to six edge prices}
+Let $d_1\ge d_2\ge d_3\ge d_4$ be the four face degrees
+of $U$ in the original family. Reveal tips in this order.
+For face $i$ at most $d_i-1$ of $D-i$ unused points would
+give another row of the family. Thus a fresh permutation
+avoids $U$ and its entire original neighbourhood with
+probability at least
+\[
+  P_D(d_1,d_2,d_3,d_4)=
+  \frac{D-1}{D}\prod_{i=1}^{4}
+  \max\left(0,1-\frac{d_i-1}{D-i}\right).
+\]
+Write $F_D=1/(1-P_D)$, sorting the arguments before
+evaluation. In round $i+1$ the row is selected with
+probability at least $P_D^i/D$, by requiring these avoidances
+in the first $i$ rounds. Summing over rounds and rows gives
+\[
+                       \sum_{U\in\F}F_D(U)\le Dm .
+\]
+
+For face degrees $a\le b$ and $s=3,4$ put $x=\max(a,s)$,
+$y=\max(b,s)$ and
+\[
+          L_s(a,b)=2F_D(x,x,x,y)-F_D(x,x,x,x).
+\]
+Use symmetric weights $\lambda_D(a,b)$ given by rounding
+down to five decimal places the quantities
+\[
+      (3L_3+L_4)/4 \quad(D=11,13),\qquad
+      L_4 \quad(D=17).
+\]
+Checking every sorted quadruple with entries in $[2,D]$
+gives positive weights and
+\[
+                  \sum_{i<j}\lambda_D(d_i,d_j)\le6F_D(U).
+\]
+There are $715$, $1\,365$ and $3\,876$ quadruples respectively.
+\newpage
+\sect{34}{Checking the weighted pair graphs}
+For an active pair $uv$ give each edge of $\Gamma_{uv}$
+the weight $\lambda_D$ of its endpoint degrees and call
+their sum $W_{uv}$. These two degrees are the degrees of the
+two faces through $uv$ on the corresponding row. Thus for
+$S_v=\sum_u W_{uv}$, each row contributes all six weights
+twice and
+\[
+                            \sum_v S_v\le12Dm .
+\]
+
+Here is the finite test for lower bounds on $W_{uv}$.
+For fixed $p,q,g$ use Section 31 and put $H=g+1-c_p(q)$.
+If $4g>qH$, discard the case by Section 32. A first lower
+bound is $g$ times the cheapest edge price with degree sum
+at most $H$. For a stronger one use nonincreasing lists of
+$q$ degrees in $[2,q-1]$ with sum $2g$ and square sum
+at most $gH$. Require for the first $i$ entries that
+\[
+ \sum_{a=1}^i d_a\le i(i-1)+\sum_{a>i}\min(i,d_a).
+\]
+Only edges among those $i$ can count twice, and an outside
+vertex supplies at most $i$ incidences.
+
+Let $B_i$ count pairs among the first $i$ entries with
+degree sum at most $H$. There are at most $B_i$ internal
+edges. By Section 28 at least $q-2i+1$ edges are outside.
+Hence for $i>0$ require
+\[
+           \sum_{a=1}^i d_a
+                \le g+B_i-\max(0,q-2i+1).
+\]
+At each entry $d_a$ take the $d_a$ cheapest possible
+neighbours from the list, excluding itself and pairs with
+degree sum greater than $H$. Discard the list if too few
+remain. Half the sum of these local costs is a lower bound,
+since the actual neighbours would give twice $W_{uv}$.
+
+\newpage
+\sect{35}{Numerical bounds for pair graphs}
+The following are lower bounds on $100W_{uv}$ certified by
+Section 34. Use $p=p_v$ and $q$ the order of the pair graph.
+A dash marks an impossible order.
+\begin{center}\small
+$D=11$
+\smallskip
+
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$p$ and $q$ &5&6&7&8&9&10&11&12\\
+\midrule
+12&--&--&2145&2720&2755&2970&3040&3110\\
+13&1050&--&1825&1970&2250&2245&2685&2875\\
+14&1050&1300&1415&1535&1655&2025&2480&2450\\
+15&1050&1300&1415&1535&1655&1775&1895&2015\\
+$\ge16$&1050&1300&1415&1535&1655&1775&1895&2015\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\small
+$D=13$
+\smallskip
+
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+$p$ and $q$ &5&6&7&8&9&10&11&12&13&14\\
+\midrule
+12&--&--&2245&2800&2885&3115&3195&3195&3150&2900\\
+13&1185&--&1965&2085&2420&2450&2850&3025&3065&2900\\
+14&1185&1445&1565&1695&1830&2225&2660&2595&2620&2675\\
+15&1185&1445&1565&1695&1830&1965&2095&2230&2500&2555\\
+$\ge16$&1185&1445&1565&1695&1830&1965&2095&2230&2330&2475\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here and at $D=17$ the lower bounds on $g$ and the endpoint
+sum constraints agree for all $16\le p\le29$. The prices
+may be rounded down in the tables. Each bound can also be
+applied using $p_u$ since the graph is exactly the same.
+Thus take the higher price from the two applicable rows.
+If one entry is a dash, the order is impossible.
+\newpage
+\sect{36}{The final price table and the design at order twenty}
+\begin{center}\small
+$D=17$
+\setlength{\tabcolsep}{4pt}
+\smallskip
+
+\begin{tabular}{@{}rrrrrrrrrrrr@{}}
+\toprule
+$p$ and $q$ &5&6&7&8&9&10&11&12&13&14&15\\
+\midrule
+12&--&--&2530&3075&3250&3395&3395&3395&2800&2800&2800\\
+13&1265&--&2300&2400&2795&2855&3290&3395&2800&2800&2800\\
+14&1265&1740&1745&1890&2035&2515&3060&3085&2800&2800&2800\\
+15&1265&1740&1745&1890&2035&2180&2325&2470&2695&2695&2800\\
+$\ge16$&1265&1740&1745&1890&2035&2180&2325&2470&2375&2535&2695\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Construction}
+On the nine points of $\mathbb F_3^2$ take all affine lines
+with one new common point adjoined, and all circles
+\[
+                        (x-a)^2+(y-b)^2=t,\qquad t=1,2.
+\]
+Each circle has four points. Three noncollinear points have
+a unique centre by solving two independent linear equations
+for equal squared distances. Their common squared distance
+is nonzero since only the zero vector has squared length
+zero. A line cannot lie on a circle since restriction to
+the line gives a quadratic with nonzero leading coefficient.
+Thus every triple occurs once.
+
+Double each point, giving its copies bits zero and one.
+Over each of the thirty rows use the eight choices of copies
+of even parity. Also include the four copies of each pair
+of base points. Triples on three different points have a
+unique completion by parity. A triple with two copies of
+one point must use the four copies of a pair. This proves
+the property used in Section 32, with $285$ rows in total.
+\newpage
+\sect{37}{Computing the tables and the shadow bound}
+Run $g$ from its lower bound through $\binom q2$. Group
+equal tasks by $g$ and the endpoint sum limit $H$ capped at
+$2q-2$. In Section 34 append degrees in nonincreasing order.
+A prefix can be discarded if even a balanced completion
+has too large a square sum. There must be enough eligible
+earlier and later vertices for each degree.
+
+For speed let $m(b)$ be the minimum price with both degrees
+at most $b$ and degree sum at most $H$. A prefix of length
+$k$ gives the lower bound
+\[
+ g\,m(d_1)+\sum_{i=1}^{k-1} E_i\bigl(m(d_{i+1})-m(d_i)\bigr),
+\]
+where $E_i=\max(0,g-\sum_{a=1}^i d_a,q-2i+1)$.
+Indeed at least $E_i$ edges are outside the first $i$ points
+by counting incidences and by Section 28. Each edge receives
+increments only until its first endpoint occurs.
+All these tests use integers after scaling prices by $10^5$.
+
+\heading{Shadow}
+The shadow of $T=L_v$ is the graph of its $e$ active pairs
+on its $h$ active points. The degree at $u$ is precisely
+the order $q$ of $\Gamma_{uv}$. Every cut has at least
+$2p_v+2$ internal edges since these cover $T$.
+
+Write $K(h)=\lfloor(h-1)^2/4\rfloor$ for the number of internal
+pairs in a balanced split. For a graph on $h$ vertices of
+minimum degree at least $a$ with at least $t$ internal edges
+in every cut, let $E(h,t,a)$ be the lower bound on $e$ in
+the following calculation.
+\newpage
+\sect{38}{Removing a point from the shadow}
+For $t>K(h)$ or $a\ge h$ return infinity. If $t\le0$
+use $\lceil ha/2\rceil$. For the other cases try all
+possible minimum degrees $d=a,\ldots,h-1$. Put as many of
+the neighbours of a minimum-degree point as possible in
+the larger side of a balanced split of the other points,
+and the point in the opposite side. Hence require
+\[
+ t\le K(h-1)+\max(0,d-\lfloor h/2\rfloor).
+\]
+For each surviving $d$ take the maximum of the following
+lower bounds, rounding up. Then minimise over $d$.
+\[
+ \frac{hd}2,\qquad
+ \frac{t\binom h2}{K(h)},\qquad
+ d+E(h-1,t-\lfloor d/2\rfloor,\max(0,d-1)).
+\]
+The middle term averages balanced cuts. The last removes
+a minimum-degree point, which can be put back on the
+cheaper side at a cost of at most $\lfloor d/2\rfloor$.
+
+\heading{Additional bounds before taking the minimum}
+For $h=12$ use the cut table in~\cite[Section 10]{prev}.
+For $d\ge4$ and $t\ge20,21,22,23$ respectively include
+$50,51,54,56$. For $d\ge5$ and $t\ge25$ include $60$.
+
+For $h=11,12,13$ and $t$ at least $23,27,32$ respectively
+also include $\binom h2-K(h)+t$. Indeed if $K(h)-t+1$
+pairs were absent they could all be placed within the two
+sides of a balanced split. At $h=11$ use the side of six.
+At $h=12,13$ there are at most four or five absent pairs
+under consideration. Their nontrivial components have total
+order at most eight or ten and maximum order five or six.
+If a component has order at least four, take it alone on
+one side. Otherwise group components until at least three
+vertices are grouped, using at most five.
+\newpage
+\sect{39}{Nine absent pairs}
+The last extra bound is $70$ when $h=13$, $t\ge30$ and
+$d\ge5$. If there are nine absent pairs, take a graph
+on these thirteen points with just those nine edges.
+Its maximum degree is at most seven. We show that a
+$6+7$ split has at most two of its edges crossing.
+This leaves at most $36-7=29$ internal pairs of the shadow.
+
+Let $b$ be the largest component order, at most ten.
+When $b\le7$ and whole components can make a group of
+six or seven vertices we are done. The only other size
+list with at least four components is $4,4,4,1$. Indeed
+a five can be joined to a one or a two, and without these
+there are too few components. A four can be joined to a
+two, a three or two ones. With sizes at most three one can
+form six or seven by taking the larger sizes first.
+For $4,4,4,1$ all three nontrivial components are trees.
+Take a four, the singleton and a leaf of another tree.
+
+For $b\ge8$, detach from a largest component a set of
+between $b-7$ and seven vertices using at most two crossing
+edges. If $b=8$ take a point of degree at most two.
+For a tree of order nine or ten, take the neighbour of
+an endpoint of a longest path together with all its leaf
+neighbours. Its only further neighbour is along the path,
+so this branch has order between two and seven. Add another
+leaf of the tree if the branch is too small.
+
+The remaining possibility is a unicyclic component of order
+nine. Use two leaves if available. With just one leaf take
+it and its neighbour of degree at most three. On a cycle
+take adjacent points. For $b=8$ put the other five vertices
+with the detached point. For $b=9,10$ there is at most
+one edge outside the largest component. Both pieces have
+size at most seven, so we may fill the sides to six and seven.
+There is room to keep that possible edge together.
+\newpage
+\sect{40}{Charging the packing numbers at both ends}
+Sections 38–39 give $E(h,t,5)$ as follows.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$h$ and $t$ &26&28&30&32&34\\
+\midrule
+12&60&64&66&--&--\\
+13&61&64&70&74&76\\
+14&57&65&68&72&76\\
+15&57&61&65&72&76\\
+16&57&61&65&69&73\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each $v$ put $p=\min(p_v,16)$, and for each of its
+$h$ neighbours $u$ put $a_u=\min(p_u,16)-12$.
+From Section 27 and the shadow bound we have
+\[
+ \sum_u a_u\le\delta_{\max}-(p-12),\qquad
+ \sum_u q_u=2e\ge2E(h,2p+2,5).
+\]
+Here $q_u$ is the order of the pair graph through $u,v$.
+Charge the larger entry from rows $p$ and $12+a_u$ in
+column $q_u$ of the corresponding price table.
+
+Start at both sums zero with cost zero. At each step add any
+$a_u=0,\ldots,4$ and $q_u=5,\ldots,h-1$ with both prices
+available. Keep the least cost at each pair of sums. After $h$
+steps apply the displayed bounds and require an even second
+sum. Minimising over $12\le h<n$ gives these lower bounds
+on $100S_v$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ and $p$ &12&13&14&15&16\\
+\midrule
+13&33795&30460&29760&--&--\\
+14&33795&28910&27755&28210&29705\\
+15&34145&30975&29360&31215&33180\\
+16&34145&27130&28325&30690&32275\\
+17&36230&33515&34780&36315&37850\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\sect{41}{The final comparison and decomposition}
+Section 40 gives $S_v\ge A-B(p_v-12)$ for these choices.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $A$ & $B$ & $\delta_{\max}$ &
+$nA-B\delta_{\max}$ & $12\cdot29D$\\
+\midrule
+13&297&0&40&3861&3828\\
+14&277&0&31&3878&3828\\
+15&326&16.4&22&4529.2&4524\\
+16&340&69&13&4543&4524\\
+17&360&26&4&6016&5916\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $\sum_v S_v>12Dm$ in every case, contradicting
+Section 34. This proves the claimed covering bound at
+rank four.
+
+For $k\ge5$ take a point and a maximum packing of its link
+of size $p\le29$. Lift a link cover through the point by
+induction on rank, then buy the $p$ members of the packing
+as faces. The remaining members avoid the point and the
+packing faces. Their packing number is at most $\nu-p$.
+Induction on family size gives a total at most $(k-1)\nu$,
+proving the theorem.\hfill$\square$
+
+\heading{Erdős–Sauer}
+For a simple $r$-uniform hypergraph on $n$ points, $r\ge3$,
+let $\F$ consist of the supports of its simplices $\K$.
+Order the points and group the supports by their first
+$r-3$ points. Remove these prefixes and split each group
+of four-sets into components under sharing a triple.
+
+If each component has packing number at most $29$, the
+simplex family has an edge cover of size at most $r\nu$.
+Indeed at rank four add the component bounds. At higher rank
+use the preceding induction with the first active point,
+since the link inherits the shorter prefix condition and
+deletions can only split components or remove members.
+
+Deleting the cover leaves at most $\ex_r(n,\K)$ edges.
+Taking $\nu$ edge-disjoint simplices and the remaining
+single edges costs exactly $|E|-r\nu$ parts, at most
+$\ex_r(n,\K)$ as required in~\cite{er}.
+\newpage
+\sect{42}{Verification and sources}
+The article, source and exact finite checks are available at
+\begin{center}\small\repo\end{center}
+Use the following commands for checks and sensitivity tests.
+\begin{center}\small
+\texttt{python3 verify.py}\qquad
+\texttt{python3 verify.py --negative}
+\end{center}
+The script checks profiles with three exterior point names,
+all $1\,024$ graphs on a block, the support bounds and the
+finite comparisons in Sections 31–41. The profile tests
+illustrate Sections 4–9. The proofs allow arbitrarily many
+exterior points. Sections 25, 31 and 38 use the earlier paper
+and its computational record.
+
+\heading{Acknowledgements}
+Javi Lopez directed the work and used OpenAI Codex extensively
+for mathematical research, proof development, coding, checks
+and writing. The point-link method builds on the link
+reduction of Davis and contributors~\cite{dav}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{dav} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős–Sauer},
+12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25–42, Section IV.3.
+\bibitem{eight} J. Lopez. \href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/eight.pdf}{Packing eight triples and sixteen four-sets},
+17 December 2026.
+\bibitem{nine} J. Lopez. \href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/nine.pdf}{Packing nine triples and nineteen four-sets},
+17 December 2026.
+\bibitem{ten} J. Lopez. \href{https://github.com/Javilop/erdos-719-twenty-one/blob/dcefb839b33b163effcc9dcff3b4b9c95b03f050/paper.pdf}{Ten triples after deletion and twenty-one four-sets},
+18 December 2026.
+\bibitem{prev} J. Lopez. \href{https://github.com/Javilop/erdos-719-twenty-three/blob/3238a9e11fbb95e0701686da79fe67c9bad79853/paper.pdf}{Conflicts of private replacements and twenty-three four-sets},
+18 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
