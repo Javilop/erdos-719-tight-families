@@ -33,6 +33,8 @@ c++ -std=c++20 -O3 -Wall -Wextra weights.cpp -o weights
 
 See the [expected output](counts.txt) and [file digests](SHA256SUMS). To check the files, run `sha256sum --check SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. To build the article, run `tectonic paper.tex` with TeX Gyre Pagella available.
 
+A separate [verification guide](VERIFICATION-GUIDE-4zz7qr.md) follows Sections 2–41 and the cited inputs. Its companion [tight-independent.py](tight-independent.py) recomputes the block budget, the support caps, the shadow recursion and an integer form of the final comparison: run `python3 tight-independent.py paper.tex`.
+
 The separate [Lean 4.36 proof](https://github.com/Javilop/erdos-719-five-points/tree/1feddd4c59fa54e1ac4c2e87a89a337fee2135f3/formal-links) verifies the link lifting, graph expansion and deletion inequality used in Sections 22 and 28. The derivation of the no-reduction hypothesis in Section 21 and the elementary component counts are written arguments.
 
 ### Authorship and licensing
