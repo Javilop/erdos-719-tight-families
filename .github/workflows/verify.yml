@@ -32,3 +32,37 @@ jobs:
           name: arithmetic
           path: results
           if-no-files-found: error
+
+  hereditary:
+    name: Conditional hereditary reduction in Lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          test "$(cat formal/lean-toolchain)" = "leanprover/lean4:v4.36.0"
+          cd "$RUNNER_TEMP"
+          curl --fail --location --silent --show-error --retry 5 --retry-all-errors --max-time 450 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst" | sha256sum --check
+          mkdir lean
+          tar --zstd -xf lean.tar.zst --strip-components=1 -C lean
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Build from source and check the kernel
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get $(awk '$1 == "import" && $2 ~ /^Mathlib[.]/ {print $2}' Hereditary*.lean | sort -u)
+          lake env python3 -Bu replay.py 2>&1 | tee replay.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: lean-hereditary
+          path: formal/replay.log
+          if-no-files-found: warn

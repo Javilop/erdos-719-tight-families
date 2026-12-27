@@ -13,9 +13,13 @@ The point-link lemma in Section 2 has no numerical restriction on the packing nu
 
 For rank three, the decomposition bound follows if each component of the tetrahedra, joined along common triples, has packing number at most 29. Section 41 gives the corresponding sufficient condition at every rank r ≥ 3. It first groups the simplices by their first r − 3 points in a fixed order. This is a partial result on [Problem 719](https://www.erdosproblems.com/719).
 
+### Hereditary reduction
+
+[The standalone note](HEREDITARY-EQUALITY.md) explains how to replace the two appeals to the global through-23 result by a hereditary equality argument. [The Lean development](formal/README.md) checks the deductions from explicit local hypotheses, including the extra unit, the three packing designs and the averaging inequalities. The mathematical inputs still requiring separate verification are listed there. The paper is unchanged.
+
 ### Verification
 
-The mathematical argument is written in the paper. These programs check its finite steps, examples and sensitivity to selected alterations. They are not a formalization in Lean. In particular, bounded checks on the exterior points illustrate the unrestricted proof. The earlier theorems used as inputs are listed in the [source notes](THIRD-PARTY-NOTICES.md).
+The mathematical argument is written in the paper. These programs check its finite steps, examples and sensitivity to selected alterations. These finite checks are separate from the conditional Lean development. In particular, bounded checks on the exterior points illustrate the unrestricted proof. The earlier theorems used as inputs are listed in the [source notes](THIRD-PARTY-NOTICES.md).
 
 Use Python 3.10 or later with its standard library and a C++20 compiler supporting signed 128-bit integers. Run from the repository root.
 
@@ -35,7 +39,7 @@ See the [expected output](counts.txt) and [file digests](SHA256SUMS). To check t
 
 A separate [verification guide](VERIFICATION-GUIDE-4zz7qr.md) follows Sections 2–41 and the cited inputs. Its companion [tight-independent.py](tight-independent.py) recomputes the block budget, the support caps, the shadow recursion and an integer form of the final comparison: run `python3 tight-independent.py paper.tex`.
 
-The separate [Lean 4.36 proof](https://github.com/Javilop/erdos-719-five-points/tree/1feddd4c59fa54e1ac4c2e87a89a337fee2135f3/formal-links) verifies the link lifting, graph expansion and deletion inequality used in Sections 22 and 28. The derivation of the no-reduction hypothesis in Section 21 and the elementary component counts are written arguments.
+The separate [Lean 4.36 proof](https://github.com/Javilop/erdos-719-five-points/tree/1feddd4c59fa54e1ac4c2e87a89a337fee2135f3/formal-links) verifies the link lifting, graph expansion and deletion inequality used in Sections 22 and 28. The paper gives the derivation of the no-reduction hypothesis in Section 21 and the elementary component counts. For the critical family used in reduction 1, [HereditaryPivot](formal/HereditaryPivot.lean) and [HereditaryPairs](formal/HereditaryPairs.lean) also derive the no-reduction property in Lean under the point-link hypothesis P.
 
 ### Authorship and licensing
 
