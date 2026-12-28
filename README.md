@@ -19,6 +19,8 @@ For rank three, the decomposition bound follows if each component of the tetrahe
 
 [Packing prices for an arbitrary maximum packing](PACKING-PRICES.md) proves the three estimates in input B. The [Lean check](BChoice.lean) covers simultaneous choice on the replacement codes. The [finite check](b_check.py) starts from four-element sets and uses their intersections directly. The translation to codes and the covering arguments are given in the note.
 
+[Alternative final comparison](DUAL-4zz7qr.md) replaces the degree-list search, imported twelve-point cut table G3 and final dynamic program on the strict side. Run `python3 -IBS dual_check.py` for all five orders with [integer data](dual-data.txt). This supplementary certificate is conditional on the written inputs listed there. It does not change the Lean theorems.
+
 ### Verification
 
 The mathematical argument is written in the paper. These programs check its finite steps, examples and sensitivity to selected alterations. These finite checks are separate from the conditional Lean development. In particular, bounded checks on the exterior points illustrate the unrestricted proof. The earlier theorems used as inputs are listed in the [source notes](THIRD-PARTY-NOTICES.md).
