@@ -21,6 +21,10 @@ For rank three, the decomposition bound follows if each component of the tetrahe
 
 [Alternative final comparison](DUAL-4zz7qr.md) replaces the degree-list search, imported twelve-point cut table G3 and final dynamic program on the strict side. Run `python3 -IBS dual_check.py` for all five orders with [integer data](dual-data.txt). This supplementary certificate is conditional on the written inputs listed there. It does not change the Lean theorems.
 
+### The strict case through 29
+
+[Standalone proof for §§27–41](STRICT-4zz7qr.md) from the stated link and graph inputs. Run `python3 -IBS strict_replay.py` for an independent implementation of the arithmetic, including all three designs, the support bounds and the integer comparison for orders 13–17. The second program reads the same `dual-data.txt` and needs no search package. The public arithmetic artifact includes `strict.txt`.
+
 ### Verification
 
 The mathematical argument is written in the paper. These programs check its finite steps, examples and sensitivity to selected alterations. These finite checks are separate from the conditional Lean development. In particular, bounded checks on the exterior points illustrate the unrestricted proof. The earlier theorems used as inputs are listed in the [source notes](THIRD-PARTY-NOTICES.md).
