@@ -17,6 +17,8 @@ For rank three, the decomposition bound follows if each component of the tetrahe
 
 [The standalone note](HEREDITARY-EQUALITY.md) explains how to replace the two appeals to the global through-23 result by a hereditary equality argument. [The Lean development](formal/README.md) checks the deductions from explicit local hypotheses, including the extra unit, the three packing designs and the averaging inequalities. The mathematical inputs still requiring separate verification are listed there. The paper is unchanged.
 
+[Packing prices for an arbitrary maximum packing](PACKING-PRICES.md) proves the three estimates in input B. The [Lean check](BChoice.lean) covers simultaneous choice on the replacement codes. The [finite check](b_check.py) starts from four-element sets and uses their intersections directly. The translation to codes and the covering arguments are given in the note.
+
 ### Verification
 
 The mathematical argument is written in the paper. These programs check its finite steps, examples and sensitivity to selected alterations. These finite checks are separate from the conditional Lean development. In particular, bounded checks on the exterior points illustrate the unrestricted proof. The earlier theorems used as inputs are listed in the [source notes](THIRD-PARTY-NOTICES.md).

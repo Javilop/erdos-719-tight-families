@@ -27,6 +27,7 @@ jobs:
           } | tee results/counts.txt
           diff -u counts.txt results/counts.txt
           python3 -IB sl_check.py | tee results/small-links.txt
+          python3 -IBS b_check.py | tee results/packing-prices.txt
           { echo '### Exact checks'; echo '~~~text'; cat results/counts.txt; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -55,6 +56,13 @@ jobs:
           mkdir lean
           tar --zstd -xf lean.tar.zst --strip-components=1 -C lean
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Check replacement choices from input B
+        run: |
+          set -euo pipefail
+          lean -j1 -DwarningAsError=true -E hasSorry -o BChoice.olean BChoice.lean | tee BChoice.log
+          test "$(grep -c 'depends on axioms' BChoice.log)" = 17
+          test "$(grep -Fxc "'PackingPrices.chooseByIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]" BChoice.log)" = 1
+          LEAN_PATH="$PWD" leanchecker --fresh -v BChoice
       - name: Build from source and check the kernel
         working-directory: formal
         run: |
