@@ -30,6 +30,7 @@ jobs:
           python3 -IBS b_check.py | tee results/packing-prices.txt
           python3 -IBS dual_check.py | tee results/comparison.txt
           python3 -IBS strict_replay.py | tee results/strict.txt
+          python3 -IBS -O point_fixed.py | tee results/point-link.txt
           { echo '### Exact checks'; echo '~~~text'; cat results/counts.txt; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
