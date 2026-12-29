@@ -527,11 +527,11 @@ leaves at most one further purchase. The expected cost is at
 most $1/9$. This is the only rule in which a C choice depends
 on random choices at simple indices.
 
-Each charge in Sections 13–14 is for labels that may have
-to be added to the initial purchases. Any crossing still
-uncovered can be paid by one of its own labels. The
-probability estimates require no independence between
-different crossings.
+Each charge in Sections 13–14 buys an extra label if needed.
+Section 5 assigns each such row to the same obstructing block
+for every clash-free choice, so it is charged to only one block.
+Any uncovered crossing can be paid by one of its own labels.
+The estimates need no independence between crossings.
 \newpage
 \sect{15}{Counting the charged pairs}
 In $W$ let $g$ count the C–S, S–S and D–S pairs with a
@@ -691,14 +691,14 @@ If $j$ points here through $b$, buy $q_i$ and both labels
 through $z,b$ from this triple. Then $j$ saves one by Section
 10 at risk at most $2/9$ at $i$.
 
-Thus every long index may now be assumed to have an arrow.
-An arrow to a simple index saves one with probability $1/3$
-when both labels through the shared point and $z$ are paid.
-If all arrows point to arrows there are no type $k$ obstructions
-by Section 9. Buy $q_i$ and the opposite label at every arrow.
-For a mutual pair add both crossing labels at one end.
-Type 0 and stars are paid by opposite labels. Any nonmutual
-arrow saves one.
+Thus we may assume every long index has an arrow. An arrow to a simple
+index saves one with probability $1/3$ when both labels through the shared
+point and $z$ are paid. If all arrows lead to arrows, Section 9 excludes
+type $k$. Buy $q_i$ and the opposite label at each arrow, adding both
+crossing labels at one end of each mutual pair. Opposite labels pay for
+type 0 and stars. For $i\to j$, Section 9 makes $j$ the only possible
+reciprocal partner of $i$. Since $j$ is long, reciprocity forces $j\to i$ through
+the same point. Every nonmutual arrow therefore saves one.
 
 If all arrows are mutual and some exist, drop one opposite
 label. Type 0 has other owners. A star centred here has two
@@ -1562,10 +1562,10 @@ exterior points. Sections 25, 31 and 38 use the earlier paper
 and its computational record.
 
 \heading{Acknowledgements}
-Javi Lopez directed the work and used OpenAI Codex extensively
-for mathematical research, proof development, coding, checks
-and writing. The point-link method builds on the link
-reduction of Davis and contributors~\cite{dav}.
+Javi Lopez directed the work and used OpenAI Codex extensively for
+research, proofs, code, checks and writing. The point-link method builds
+on Davis and contributors~\cite{dav}. The Erdős Problem a Day reviewer
+suggested the clarifications in Sections 14 and 19 on 29 December 2026.
 
 \begingroup\small
 \begin{thebibliography}{9}

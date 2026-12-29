@@ -2,6 +2,8 @@
 
 **Javi Lopez · 19 December 2026** · [Paper](paper.pdf) · [LaTeX source](paper.tex) · [Checks](https://github.com/Javilop/erdos-719-tight-families/actions/workflows/verify.yml) · [Erdős #719](https://www.erdosproblems.com/719)
 
+**29 December 2026.** The [EPAD review](https://erdosproblemaday.com/submission/4zz7qr) suggested making two steps explicit. [Section 14](paper.tex#L530-L534) explains why each crossing is charged to just one block. [Section 19](paper.tex#L694-L701) explains why reciprocity here forces a mutual pair. The statements, pagination and computational inputs are unchanged.
+
 Two four-sets touch when they have three common elements. A packing is a choice of four-sets, no two touching. A cover is a list of triples with at least one triple in every four-set.
 
 - If the maximum packing has size at most **23**, a minimum cover has size exactly three times the packing number if and only if the family is a union of complete blocks. A block consists of the five four-sets on a five-element support. Distinct block supports have at most two common elements.
